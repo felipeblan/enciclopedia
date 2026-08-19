@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" role="img" aria-label="Ilustración de un reloj comparador">
+  <rect width="480" height="240" rx="18" fill="#e8f3f4"/><circle cx="202" cy="108" r="65" fill="#fff" stroke="#0d4561" stroke-width="8"/><circle cx="202" cy="108" r="51" fill="none" stroke="#8aabb2" stroke-width="2" stroke-dasharray="2 7"/>
+  <path d="M202 108L235 82" stroke="#c66c38" stroke-width="5" stroke-linecap="round"/><circle cx="202" cy="108" r="6" fill="#c66c38"/><path d="M202 42v-18h38M202 174v32h20M252 165l66 33" stroke="#0d4561" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="328" cy="202" r="11" fill="#c66c38"/>
+  <text x="202" y="113" text-anchor="middle" font-family="Georgia" font-size="13" fill="#0d4561">0.01 mm</text><text x="240" y="225" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#0d4561" letter-spacing="2">COMPARADOR</text>
+</svg>

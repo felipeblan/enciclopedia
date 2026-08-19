@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "content:build": "python3 scripts/build_markdown.py"
+  },
+  "devDependencies": {
+    "astro": "^7.2.3"
+  }
+}

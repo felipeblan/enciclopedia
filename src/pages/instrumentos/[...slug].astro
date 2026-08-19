@@ -1,0 +1,161 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Quiz from "../../components/Quiz.astro";
+import { parseSections, type Section } from "../../lib/sections";
+
+export async function getStaticPaths() {
+  const instruments = await getCollection("instruments");
+  const paths: Array<{
+    params: { slug: string };
+    props: { instrument: (typeof instruments)[number]; sections: Section[]; sectionId: string | null };
+  }> = [];
+
+  for (const instrument of instruments) {
+    const { sections } = parseSections(instrument.body);
+
+    paths.push({
+      params: { slug: instrument.data.slug },
+      props: { instrument, sections, sectionId: null },
+    });
+
+    for (const section of sections) {
+      paths.push({
+        params: { slug: `${instrument.data.slug}/${section.id}` },
+        props: { instrument, sections, sectionId: section.id },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { instrument, sections, sectionId } = Astro.props;
+const data = instrument.data;
+
+const currentIndex = sectionId ? sections.findIndex((s) => s.id === sectionId) : -1;
+const currentSection = currentIndex >= 0 ? sections[currentIndex] : null;
+const prevSection = currentIndex > 0 ? sections[currentIndex - 1] : null;
+const nextSection = currentIndex >= 0 && currentIndex < sections.length - 1 ? sections[currentIndex + 1] : null;
+const isEvaluacion = currentSection?.id === "evaluacion-final";
+
+const pageTitle = currentSection ? `${currentSection.title} · ${data.title}` : data.title;
+---
+
+<BaseLayout title={pageTitle} description={data.short}>
+  <article class={`article-page accent-${data.accent}`}>
+    <div class="article-breadcrumb">
+      <a href="/">Inicio</a>
+      <span>›</span>
+      <a href="/#indice">{data.category}</a>
+      <span>›</span>
+      <a href={`/instrumentos/${data.slug}/`}>{data.title}</a>
+      {currentSection && (
+        <>
+          <span>›</span>
+          <strong>{currentSection.title}</strong>
+        </>
+      )}
+    </div>
+
+    {
+      !currentSection && (
+        <header class="article-header">
+          <div class="article-heading">
+            <p class="section-kicker">{data.category}</p>
+            <h1>{data.title}</h1>
+            <p class="article-lead">{data.short}</p>
+            <div class="article-source">Fuente: {data.source}</div>
+          </div>
+          <div class="article-hero-image">
+            {data.images[0] ? (
+              <img src={data.images[0]} alt={`Imagen principal de ${data.title}`} />
+            ) : (
+              <span>{data.title.slice(0, 1)}</span>
+            )}
+          </div>
+        </header>
+      )
+    }
+
+    <div class="article-layout">
+      <aside class="article-sidebar">
+        <div class="sidebar-sticky">
+          <p class="sidebar-title">Submódulos</p>
+          <nav>
+            <a href={`/instrumentos/${data.slug}/`} class={!currentSection ? "is-active" : ""}>
+              Portada
+            </a>
+            {sections.map((section) => (
+              <a
+                href={`/instrumentos/${data.slug}/${section.id}/`}
+                class={currentSection?.id === section.id ? "is-active" : ""}
+              >
+                {section.title}
+              </a>
+            ))}
+          </nav>
+          <div class="sidebar-box">
+            <strong>Palabras clave</strong>
+            <div>{data.keywords.map((keyword) => <span>{keyword}</span>)}</div>
+          </div>
+          {data.images.length > 1 && (
+            <div class="sidebar-box">
+              <strong>Material visual</strong>
+              <span>{data.images.length} imágenes originales</span>
+            </div>
+          )}
+        </div>
+      </aside>
+
+      <div class="article-content" id="contenido">
+        {
+          !currentSection ? (
+            <div class="module-cover">
+              <div class="article-callout">
+                <strong>Resumen</strong>
+                <span>{data.short}</span>
+              </div>
+              <section class="submodule-index">
+                <h2>Submódulos</h2>
+                <div class="submodule-grid">
+                  {sections.map((section, index) => (
+                    <a class="submodule-card" href={`/instrumentos/${data.slug}/${section.id}/`}>
+                      <span class="submodule-number">{String(index + 1).padStart(2, "0")}</span>
+                      <h3>{section.title}</h3>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            </div>
+          ) : (
+            <div class="submodule-page">
+              <h1 class="submodule-title">{currentSection.title}</h1>
+              <div class="submodule-body" set:html={currentSection.html} />
+              {isEvaluacion && <Quiz quiz={data.quiz} slug={data.slug} />}
+
+              <nav class="submodule-pager">
+                {prevSection ? (
+                  <a class="pager-prev" href={`/instrumentos/${data.slug}/${prevSection.id}/`}>
+                    <span>← Anterior</span>
+                    <strong>{prevSection.title}</strong>
+                  </a>
+                ) : (
+                  <span />
+                )}
+                {nextSection ? (
+                  <a class="pager-next" href={`/instrumentos/${data.slug}/${nextSection.id}/`}>
+                    <span>Siguiente →</span>
+                    <strong>{nextSection.title}</strong>
+                  </a>
+                ) : (
+                  <span />
+                )}
+              </nav>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </article>
+</BaseLayout>

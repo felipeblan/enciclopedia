@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" role="img" aria-label="Ilustración de un torquímetro">
+  <rect width="480" height="240" rx="18" fill="#e8f3f4"/>
+  <g transform="translate(62 50) rotate(-10 180 65)">
+    <rect x="0" y="54" width="300" height="28" rx="12" fill="#1b6484"/><rect x="30" y="56" width="220" height="24" rx="10" fill="#2a7e9e"/>
+    <rect x="84" y="49" width="105" height="39" rx="5" fill="#153f55"/><rect x="92" y="56" width="89" height="23" rx="3" fill="#c9e3df"/>
+    <path d="M300 67h48l22-20v40l-22-20h-48z" fill="#b56b35"/><circle cx="20" cy="68" r="12" fill="#d9ecec" stroke="#153f55" stroke-width="5"/><path d="M356 47v40" stroke="#153f55" stroke-width="8" stroke-linecap="round"/>
+  </g><text x="240" y="190" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#0d4561" letter-spacing="3">TORQUE CONTROL</text>
+</svg>

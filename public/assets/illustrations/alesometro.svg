@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" role="img" aria-label="Ilustración de un alesómetro">
+  <rect width="480" height="240" rx="18" fill="#e8f3f4"/><g transform="translate(92 29)"><rect x="182" y="0" width="32" height="158" rx="14" fill="#1c5c79"/><rect x="190" y="18" width="16" height="116" rx="7" fill="#b8d5d7"/><path d="M198 155v26M198 181l-54 20M198 181l54 20" stroke="#0d4561" stroke-width="9" stroke-linecap="round"/><circle cx="144" cy="201" r="12" fill="#c66c38"/><circle cx="252" cy="201" r="12" fill="#c66c38"/><circle cx="198" cy="8" r="38" fill="#fff" stroke="#0d4561" stroke-width="8"/><path d="M198 8v-21M198 8l17 13" stroke="#c66c38" stroke-width="4" stroke-linecap="round"/><circle cx="198" cy="8" r="5" fill="#c66c38"/></g>
+  <text x="240" y="225" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#0d4561" letter-spacing="2">BORE GAUGE</text>
+</svg>

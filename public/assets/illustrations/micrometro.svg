@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" role="img" aria-label="Ilustración de un micrómetro">
+  <rect width="480" height="240" rx="18" fill="#e8f3f4"/>
+  <g transform="translate(110 35)">
+    <path d="M55 42c-28 0-47 23-47 52s19 52 47 52h42V42H55z" fill="#1c5c79"/>
+    <path d="M97 56h116v76H97z" fill="#e7f1f1" stroke="#0d4561" stroke-width="8"/>
+    <path d="M213 70h50v48h-50" fill="#c66c38"/>
+    <rect x="247" y="66" width="42" height="56" rx="8" fill="#173f55"/>
+    <path d="M113 75h80v9h-80zM113 96h80v9h-80zM113 117h80v9h-80z" fill="#7ca1a9"/>
+    <circle cx="51" cy="94" r="22" fill="#fff" stroke="#0d4561" stroke-width="5"/><path d="M51 94l11-9" stroke="#c66c38" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="240" y="213" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#0d4561" letter-spacing="3">PRECISIÓN</text>
+</svg>

@@ -1,0 +1,16 @@
+---
+const { instrument, index } = Astro.props;
+---
+<article class={`instrument-card accent-${instrument.data.accent}`}>
+  <div class="card-serial">{String(index).padStart(2, "0")}</div>
+  <div class="card-accent-bar"></div>
+  <div class="card-image-wrap">
+    {instrument.data.images[0] ? <img src={instrument.data.images[0]} alt={`Imagen de ${instrument.data.title}`} loading="lazy" /> : <img class="card-illustration" src={`/assets/illustrations/${instrument.data.slug}.svg`} alt={`Ilustración de ${instrument.data.title}`} loading="lazy" />}
+  </div>
+  <div class="card-copy">
+    <p class="card-category">{instrument.data.category}</p>
+    <h3><a href={`/instrumentos/${instrument.data.slug}/`}>{instrument.data.title}</a></h3>
+    <p>{instrument.data.short}</p>
+  </div>
+  <div class="card-footer"><span>Artículo enciclopédico</span><a href={`/instrumentos/${instrument.data.slug}/`} aria-label={`Leer ${instrument.data.title}`}>Leer artículo →</a></div>
+</article>

@@ -1,0 +1,55 @@
+---
+const { quiz = [], slug } = Astro.props;
+---
+<section class="quiz-module" id="evaluacion" data-quiz data-slug={slug}>
+  <div class="quiz-header">
+    <div><p class="section-kicker">Último submódulo</p><h2>Evaluación del instrumento</h2></div>
+    <span class="quiz-score" data-score>0 / {quiz.length}</span>
+  </div>
+  <p class="quiz-intro">Responde las preguntas para comprobar tu dominio del artículo. Al finalizar podrás revisar la explicación de cada respuesta.</p>
+  <div class="quiz-list">
+    {quiz.map((item: any, index: number) => (
+      <fieldset class="quiz-question" data-question data-answer={item.answer} data-explanation={item.explanation}>
+        <legend><span>{index + 1}</span>{item.question}</legend>
+        <div class="quiz-options">
+          {item.options.map((option: string, optionIndex: number) => (
+            <label><input type="radio" name={`${slug}-${index}`} value={optionIndex} /><span>{option}</span></label>
+          ))}
+        </div>
+        <p class="quiz-feedback" data-feedback></p>
+      </fieldset>
+    ))}
+  </div>
+  <button class="quiz-submit" type="button" data-submit>Calificar evaluación</button>
+  <div class="quiz-result" data-result hidden></div>
+</section>
+
+<script>
+  const quizRoot = document.querySelector<HTMLElement>("[data-quiz]");
+  if (quizRoot) {
+    const questions = [...quizRoot.querySelectorAll<HTMLElement>("[data-question]")];
+    const submit = quizRoot.querySelector<HTMLButtonElement>("[data-submit]");
+    const result = quizRoot.querySelector<HTMLElement>("[data-result]");
+    submit?.addEventListener("click", () => {
+      let score = 0;
+      questions.forEach((question) => {
+        const answer = Number(question.dataset.answer);
+        const selected = question.querySelector<HTMLInputElement>("input:checked");
+        const feedback = question.querySelector<HTMLElement>("[data-feedback]");
+        const correct = selected && Number(selected.value) === answer;
+        if (correct) score += 1;
+        question.classList.toggle("is-correct", Boolean(correct));
+        question.classList.toggle("is-wrong", !correct);
+        if (feedback) feedback.textContent = correct ? "Correcto." : `Revisa esta respuesta. ${question.dataset.explanation || ""}`;
+      });
+      const percentage = Math.round((score / questions.length) * 100);
+      const scoreNode = quizRoot.querySelector<HTMLElement>("[data-score]");
+      if (scoreNode) scoreNode.textContent = `${score} / ${questions.length}`;
+      if (result) {
+        result.hidden = false;
+        result.innerHTML = `<strong>${percentage >= 70 ? "¡Evaluación aprobada!" : "Sigue estudiando"}</strong><span>Obtuviste ${percentage}%. ${percentage >= 70 ? "Puedes volver al índice o revisar el artículo." : "Revisa los submódulos marcados y vuelve a intentarlo."}</span>`;
+      }
+      localStorage.setItem(`instrument-${quizRoot.dataset.slug}-score`, String(percentage));
+    });
+  }
+</script>
