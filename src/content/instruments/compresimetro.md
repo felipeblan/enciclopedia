@@ -185,6 +185,12 @@ Un compresímetro automotriz se usa para medir la presión de aire dentro de los
 
 - Repetición: Libera la presión del aparato usando su válvula de escape y repite el mismo paso en cada uno de los cilindros restantes. Compara los resultados con los datos que indica el manual de tu vehículo.
 
+## Anexos
+
+![Imagen principal de Compresímetro](/assets/compresimetro/image-1.jpeg)
+
+![Kit y adaptadores de Compresímetro](/assets/compresimetro/image-2.jpeg)
+
 ## Evaluación final
 
 Completa esta evaluación para comprobar lo aprendido sobre **Compresímetro**. Puedes revisar los submódulos antes de responder.

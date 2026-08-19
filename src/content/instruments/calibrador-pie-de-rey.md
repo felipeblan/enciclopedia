@@ -106,6 +106,18 @@ Aplicación práctica paso a paso en la medición de un pistón
 
 ![Imagen principal de Calibrador pie de rey](/assets/calibrador-pie-de-rey/image-1.jpeg)
 
+![Detalle del vernier](/assets/calibrador-pie-de-rey/image-2.jpeg)
+
+![Medición de exteriores](/assets/calibrador-pie-de-rey/image-3.jpeg)
+
+![Medición de interiores](/assets/calibrador-pie-de-rey/image-4.jpeg)
+
+![Medición de profundidad](/assets/calibrador-pie-de-rey/image-5.jpeg)
+
+![Esquema de partes](/assets/calibrador-pie-de-rey/image-6.png)
+
+![Calibrador digital](/assets/calibrador-pie-de-rey/image-7.jpeg)
+
 ## Evaluación final
 
 Completa esta evaluación para comprobar lo aprendido sobre **Calibrador pie de rey**. Puedes revisar los submódulos antes de responder.

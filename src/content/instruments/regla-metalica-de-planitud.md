@@ -158,7 +158,7 @@ Se basa en el principio de comparación contra una referencia recta:
 
 - Para superficies muy grandes, se usa la regla de tres puntos: apoyar la regla en dos puntos fijos y medir la altura del tercero para confirmar la planitud.
 
-## Fotografía
+## Anexos
 
 ![Imagen principal de Regla metálica de planitud](/assets/regla-metalica-de-planitud/image-1.png)
 

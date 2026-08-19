@@ -83,6 +83,8 @@ Para calibrar la separación de los electrodos de una bujía: se selecciona la h
 
 ![Imagen principal de Calibrador de galgas](/assets/calibrador-de-galgas/image-1.jpeg)
 
+![Uso del calibrador de galgas](/assets/calibrador-de-galgas/image-2.jpeg)
+
 ## Evaluación final
 
 Completa esta evaluación para comprobar lo aprendido sobre **Calibrador de galgas**. Puedes revisar los submódulos antes de responder.

@@ -1,0 +1,781 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const instruments = (await getCollection("instruments")).sort((a, b) => a.data.order - b.data.order);
+
+// Flatten all questions with metadata
+const allQuestions = instruments.flatMap((inst) =>
+  inst.data.quiz.map((q: any, qIdx: number) => ({
+    ...q,
+    instrumentTitle: inst.data.title,
+    instrumentSlug: inst.data.slug,
+    instrumentCategory: inst.data.category,
+    instrumentAccent: inst.data.accent,
+    uniqueId: `${inst.data.slug}-q${qIdx}`,
+  }))
+);
+
+const categories = ["Todas", ...new Set(instruments.map((i) => i.data.category))];
+---
+
+<BaseLayout
+  title="Evaluación General"
+  description="Examen interactivo integral sobre todos los instrumentos de metrología, diagnóstico automotriz y electricidad."
+>
+  <div class="master-quiz-page">
+    <header class="master-quiz-hero">
+      <div class="hero-content">
+        <p class="section-kicker">Evaluación Integral</p>
+        <h1>Examen <span>General</span></h1>
+        <p class="hero-lead">
+          Evalúa tu conocimiento global sobre los <strong>{instruments.length} instrumentos</strong> de la enciclopedia. Responde las preguntas y obtén tu calificación detallada por área técnica.
+        </p>
+
+        <div class="stats-pills">
+          <div class="stat-pill">
+            <span class="stat-num">{instruments.length}</span>
+            <span class="stat-lbl">Instrumentos</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num">{allQuestions.length}</span>
+            <span class="stat-lbl">Preguntas</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num">{categories.length - 1}</span>
+            <span class="stat-lbl">Áreas técnicas</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="quiz-controls-bar">
+      <div class="category-filters">
+        <span class="filter-label">Filtrar por área:</span>
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`filter-btn ${idx === 0 ? "is-active" : ""}`}
+            data-category-filter={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="progress-indicator">
+        <div class="progress-text">
+          <span id="answered-count">0</span> de <span id="total-visible-count">{allQuestions.length}</span> respondidas
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-bar" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <form class="master-quiz-form" id="master-quiz-form">
+      <div class="questions-container" id="questions-container">
+        {allQuestions.map((item, index) => (
+          <fieldset
+            class={`master-question-card accent-${item.instrumentAccent}`}
+            data-question-card
+            data-unique-id={item.uniqueId}
+            data-category={item.instrumentCategory}
+            data-answer={item.answer}
+            data-explanation={item.explanation}
+          >
+            <div class="card-meta-bar">
+              <span class="badge-instrument">
+                <a href={`/instrumentos/${item.instrumentSlug}/`} target="_blank" title="Ver artículo en nueva pestaña">
+                  {item.instrumentTitle} ↗
+                </a>
+              </span>
+              <span class="badge-category">{item.instrumentCategory}</span>
+              <span class="question-number">#{index + 1}</span>
+            </div>
+
+            <legend class="question-title">
+              {item.question}
+            </legend>
+
+            <div class="master-options-grid">
+              {item.options.map((option: string, optIdx: number) => (
+                <label class="master-option-label">
+                  <input
+                    type="radio"
+                    name={item.uniqueId}
+                    value={optIdx}
+                    data-option-input
+                  />
+                  <span class="option-indicator">{String.fromCharCode(65 + optIdx)}</span>
+                  <span class="option-text">{option}</span>
+                </label>
+              ))}
+            </div>
+
+            <div class="card-feedback" data-card-feedback hidden></div>
+          </fieldset>
+        ))}
+      </div>
+
+      <div class="master-quiz-action-bar">
+        <button type="submit" class="button-primary btn-grade" id="btn-grade">
+          Calificar Examen General
+        </button>
+        <button type="button" class="btn-reset" id="btn-reset">
+          Reiniciar Respuestas
+        </button>
+      </div>
+    </form>
+
+    <div class="master-results-panel" id="master-results" hidden>
+      <div class="results-card">
+        <div class="results-main">
+          <div class="score-circle">
+            <span class="score-percent" id="res-percent">0%</span>
+            <span class="score-fraction" id="res-fraction">0 / 0</span>
+          </div>
+          <div class="results-details">
+            <h2 id="res-title">Resultado de la evaluación</h2>
+            <p id="res-message">Completa la evaluación para ver tu desempeño.</p>
+          </div>
+        </div>
+
+        <div class="category-breakdown" id="res-breakdown">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div class="results-actions">
+          <button type="button" class="button-primary" id="btn-review">
+            Revisar Respuestas Detalladas
+          </button>
+          <a href="/#indice" class="text-link">
+            ← Volver al índice de instrumentos
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .master-quiz-page {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 40px 24px 100px;
+  }
+
+  .master-quiz-hero {
+    background: linear-gradient(135deg, #e8eef2 0%, #f4f6f7 60%, #fff 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 48px 40px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hero-content h1 {
+    margin: 8px 0 16px;
+    color: var(--graphite);
+    font: 700 clamp(36px, 5vw, 54px)/1 'Lora', Georgia, serif;
+    letter-spacing: -.03em;
+  }
+
+  .hero-content h1 span {
+    color: var(--steel);
+    font-style: italic;
+  }
+
+  .hero-lead {
+    max-width: 680px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .stats-pills {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 8px 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .stat-num {
+    font: 700 20px 'JetBrains Mono', monospace;
+    color: var(--steel);
+  }
+
+  .stat-lbl {
+    font-size: 12px;
+    color: var(--graphite);
+    font-weight: 500;
+  }
+
+  /* Controls Bar */
+  .quiz-controls-bar {
+    position: sticky;
+    top: 16px;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    flex-wrap: wrap;
+  }
+
+  .category-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font: 600 11px 'JetBrains Mono', monospace;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+
+  .filter-btn {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-weight: 500;
+  }
+
+  .filter-btn:hover {
+    background: var(--surface-2);
+    border-color: var(--steel);
+  }
+
+  .filter-btn.is-active {
+    background: var(--steel);
+    color: #fff;
+    border-color: var(--steel);
+  }
+
+  .progress-indicator {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 200px;
+  }
+
+  .progress-text {
+    font: 600 11px 'JetBrains Mono', monospace;
+    color: var(--graphite);
+    text-align: right;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    background: var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--steel);
+    transition: width 0.25s ease;
+  }
+
+  /* Question Cards */
+  .questions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .master-question-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin: 0;
+  }
+
+  .master-question-card:focus-within {
+    border-color: var(--steel);
+    box-shadow: 0 4px 14px rgba(74, 124, 148, 0.12);
+  }
+
+  .master-question-card.is-hidden {
+    display: none;
+  }
+
+  .card-meta-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 11px;
+  }
+
+  .badge-instrument a {
+    background: var(--surface-2);
+    color: var(--graphite);
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .badge-instrument a:hover {
+    color: var(--steel);
+  }
+
+  .badge-category {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .question-number {
+    margin-left: auto;
+    font: 600 11px 'JetBrains Mono', monospace;
+    color: var(--muted);
+  }
+
+  .question-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--graphite);
+    line-height: 1.45;
+    margin-bottom: 16px;
+    padding: 0;
+  }
+
+  .master-options-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .master-option-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--ink);
+    transition: all 0.15s ease;
+  }
+
+  .master-option-label:hover {
+    background: #fff;
+    border-color: var(--steel);
+    transform: translateX(2px);
+  }
+
+  .master-option-label input[type="radio"] {
+    display: none;
+  }
+
+  .option-indicator {
+    width: 24px;
+    height: 24px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    font: 600 11px 'JetBrains Mono', monospace;
+    background: #fff;
+    color: var(--graphite);
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .master-option-label:has(input:checked) {
+    background: #f0f7fa;
+    border-color: var(--steel);
+    color: var(--graphite);
+    font-weight: 500;
+  }
+
+  .master-option-label:has(input:checked) .option-indicator {
+    background: var(--steel);
+    color: #fff;
+    border-color: var(--steel);
+  }
+
+  /* Feedback styling */
+  .card-feedback {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .master-question-card.is-correct {
+    border-color: #2e7d32;
+    background: #fdfefe;
+  }
+
+  .master-question-card.is-correct .card-feedback {
+    background: #edf7ed;
+    color: #1e4620;
+    border-left: 4px solid #2e7d32;
+  }
+
+  .master-question-card.is-wrong {
+    border-color: #c62828;
+    background: #fffafa;
+  }
+
+  .master-question-card.is-wrong .card-feedback {
+    background: #fdecea;
+    color: #5f1d1d;
+    border-left: 4px solid #c62828;
+  }
+
+  /* Action Bar */
+  .master-quiz-action-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 36px;
+    padding: 24px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .btn-grade {
+    font-size: 14px;
+    padding: 12px 28px;
+    cursor: pointer;
+  }
+
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    color: var(--graphite);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-reset:hover {
+    background: #fff;
+    border-color: var(--graphite);
+  }
+
+  /* Results Panel */
+  .master-results-panel {
+    margin-top: 40px;
+  }
+
+  .results-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: var(--shadow);
+  }
+
+  .results-main {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--graphite) 0%, var(--steel) 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(28, 38, 43, 0.2);
+  }
+
+  .score-percent {
+    font: 700 28px 'JetBrains Mono', monospace;
+    line-height: 1;
+  }
+
+  .score-fraction {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+
+  .results-details h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    color: var(--graphite);
+  }
+
+  .results-details p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .category-breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+  }
+
+  :global(.breakdown-card) {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+  }
+
+  :global(.breakdown-title) {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--graphite);
+    margin-bottom: 6px;
+  }
+
+  :global(.breakdown-score) {
+    font: 700 18px 'JetBrains Mono', monospace;
+    color: var(--steel);
+  }
+
+  .results-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 768px) {
+    .master-quiz-page {
+      padding: 20px 16px 80px;
+    }
+    .master-quiz-hero {
+      padding: 28px 20px;
+    }
+    .results-main {
+      flex-direction: column;
+      text-align: center;
+    }
+    .quiz-controls-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .progress-indicator {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  function initMasterQuiz() {
+    const form = document.getElementById("master-quiz-form") as HTMLFormElement | null;
+    if (!form) return;
+
+    const cards = [...document.querySelectorAll<HTMLElement>("[data-question-card]")];
+    const filterButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-category-filter]")];
+    const answeredCountEl = document.getElementById("answered-count");
+    const totalVisibleCountEl = document.getElementById("total-visible-count");
+    const progressBar = document.getElementById("progress-bar");
+    const resultsPanel = document.getElementById("master-results");
+    const resPercent = document.getElementById("res-percent");
+    const resFraction = document.getElementById("res-fraction");
+    const resTitle = document.getElementById("res-title");
+    const resMessage = document.getElementById("res-message");
+    const resBreakdown = document.getElementById("res-breakdown");
+    const btnReset = document.getElementById("btn-reset");
+    const btnReview = document.getElementById("btn-review");
+
+    let currentCategory = "Todas";
+
+    function updateProgress() {
+      const visibleCards = cards.filter((card) => !card.classList.contains("is-hidden"));
+      const totalVisible = visibleCards.length;
+      let answered = 0;
+
+      visibleCards.forEach((card) => {
+        if (card.querySelector<HTMLInputElement>("input[type='radio']:checked")) {
+          answered++;
+        }
+      });
+
+      if (answeredCountEl) answeredCountEl.textContent = String(answered);
+      if (totalVisibleCountEl) totalVisibleCountEl.textContent = String(totalVisible);
+
+      const percent = totalVisible > 0 ? Math.round((answered / totalVisible) * 100) : 0;
+      if (progressBar) progressBar.style.width = `${percent}%`;
+    }
+
+    // Category Filtering
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        currentCategory = btn.dataset.categoryFilter || "Todas";
+
+        cards.forEach((card) => {
+          const cardCat = card.dataset.category || "";
+          const shouldShow = currentCategory === "Todas" || cardCat === currentCategory;
+          card.classList.toggle("is-hidden", !shouldShow);
+        });
+
+        updateProgress();
+      });
+    });
+
+    // Option change listener
+    form.addEventListener("change", (e) => {
+      const target = e.target as HTMLInputElement;
+      if (target && target.matches("input[type='radio']")) {
+        updateProgress();
+      }
+    });
+
+    // Form Submission & Grading
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const visibleCards = cards.filter((card) => !card.classList.contains("is-hidden"));
+      let totalCorrect = 0;
+      const categoryStats: Record<string, { correct: number; total: number }> = {};
+
+      visibleCards.forEach((card) => {
+        const cat = card.dataset.category || "General";
+        if (!categoryStats[cat]) {
+          categoryStats[cat] = { correct: 0, total: 0 };
+        }
+        categoryStats[cat].total++;
+
+        const correctAnswer = Number(card.dataset.answer);
+        const selected = card.querySelector<HTMLInputElement>("input[type='radio']:checked");
+        const feedbackEl = card.querySelector<HTMLElement>("[data-card-feedback]");
+        const explanation = card.dataset.explanation || "";
+
+        const isCorrect = selected && Number(selected.value) === correctAnswer;
+
+        if (isCorrect) {
+          totalCorrect++;
+          categoryStats[cat].correct++;
+          card.classList.add("is-correct");
+          card.classList.remove("is-wrong");
+          if (feedbackEl) {
+            feedbackEl.hidden = false;
+            feedbackEl.innerHTML = `<strong>✓ ¡Correcto!</strong> ${explanation}`;
+          }
+        } else {
+          card.classList.add("is-wrong");
+          card.classList.remove("is-correct");
+          if (feedbackEl) {
+            feedbackEl.hidden = false;
+            feedbackEl.innerHTML = `<strong>✗ Respuesta incorrecta.</strong> ${explanation}`;
+          }
+        }
+      });
+
+      const total = visibleCards.length;
+      const percent = total > 0 ? Math.round((totalCorrect / total) * 100) : 0;
+
+      // Update Results Display
+      if (resPercent) resPercent.textContent = `${percent}%`;
+      if (resFraction) resFraction.textContent = `${totalCorrect} / ${total}`;
+
+      if (resTitle && resMessage) {
+        if (percent >= 80) {
+          resTitle.textContent = "¡Excelente Dominio Metrológico!";
+          resMessage.textContent = `Has alcanzado un nivel sobresaliente con ${totalCorrect} aciertos de ${total} preguntas.`;
+        } else if (percent >= 60) {
+          resTitle.textContent = "Buen Desempeño — Aprobado";
+          resMessage.textContent = `Has aprobado la evaluación con ${percent}%. Te sugerimos repasar los instrumentos señalados en rojo.`;
+        } else {
+          resTitle.textContent = "Se Requiere Repaso";
+          resMessage.textContent = `Obtuviste ${percent}%. Revisa las explicaciones de las preguntas incorrectas y consulta los artículos de cada instrumento.`;
+        }
+      }
+
+      // Populate Category Breakdown Cards
+      if (resBreakdown) {
+        resBreakdown.innerHTML = Object.entries(categoryStats)
+          .map(([catName, stats]) => {
+            const catPercent = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+            return `
+              <div class="breakdown-card">
+                <div class="breakdown-title">${catName}</div>
+                <div class="breakdown-score">${stats.correct} / ${stats.total} (${catPercent}%)</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      if (resultsPanel) {
+        resultsPanel.hidden = false;
+        resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    // Reset Form
+    btnReset?.addEventListener("click", () => {
+      if (confirm("¿Estás seguro de que deseas reiniciar todas tus respuestas?")) {
+        form.reset();
+        cards.forEach((card) => {
+          card.classList.remove("is-correct", "is-wrong");
+          const fb = card.querySelector<HTMLElement>("[data-card-feedback]");
+          if (fb) fb.hidden = true;
+        });
+        if (resultsPanel) resultsPanel.hidden = true;
+        updateProgress();
+      }
+    });
+
+    // Scroll to review
+    btnReview?.addEventListener("click", () => {
+      const firstCard = cards.find((c) => !c.classList.contains("is-hidden"));
+      firstCard?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    updateProgress();
+  }
+
+  document.addEventListener("DOMContentLoaded", initMasterQuiz);
+</script>

@@ -61,6 +61,8 @@ Su función principal es medir la presión manométrica (la diferencia entre la 
 
 - Glicerina / Aceite de Silicona: Líquido de relleno transparente que se añade dentro de la carcasa para amortiguar las vibraciones mecánicas y lubricar el mecanismo.
 
+## Anexos
+
 ![Imagen principal de Medidor de presión](/assets/medidor-de-presion/image-1.jpeg)
 
 ## Evaluación final

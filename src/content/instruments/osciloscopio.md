@@ -221,6 +221,14 @@ Para aprender más sobre cómo usar y configurar las escalas de un equipo de med
 
 - Alternador: Usa el acoplamiento de corriente alterna (AC) para aislar el voltaje y revisar si hay un diodo abierto o dañado en el rectificador.
 
+## Anexos
+
+![Imagen principal de Osciloscopio](/assets/osciloscopio/image-1.jpeg)
+
+![Visualización de formas de onda](/assets/osciloscopio/image-2.gif)
+
+![Medición y controles del osciloscopio](/assets/osciloscopio/image-3.jpeg)
+
 ## Evaluación final
 
 Completa esta evaluación para comprobar lo aprendido sobre **Osciloscopio**. Puedes revisar los submódulos antes de responder.

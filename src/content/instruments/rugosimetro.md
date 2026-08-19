@@ -274,6 +274,8 @@ Resultado: Rt = 10 µm, indicando la irregularidad total de la superficie del ca
 
 - ISO. (2021). ISO 21920: Geometrical Product Specifications (GPS) — Surface texture: Profile specification. International Organization for Standardization.
 
+## Anexos
+
 ![Imagen principal de Rugosímetro](/assets/rugosimetro/image-1.jpeg)
 
 ## Evaluación final

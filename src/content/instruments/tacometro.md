@@ -81,6 +81,8 @@ quiz: [{"question": "¿Qué instrumento se estudia en este módulo?", "options":
 
 - Sincronización del motor: Esencial para calibrar sistemas de inyección, tiempo de encendido y comprobar el estado del alternador.
 
+## Anexos
+
 ![Imagen principal de Tacómetro](/assets/tacometro/image-1.jpeg)
 
 ## Evaluación final

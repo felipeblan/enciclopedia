@@ -181,7 +181,13 @@ Nota. Equipo montado en llave didamométrica, mostrando como se mide el giro en 
 
 El goniómetro y el analisis de torque angular son complementarios. El primero aporta la medida exacta del desplazamiento o posición angular, dato indispensable para calcular, verificar o controlar el efecto de torsón. Ambos son fundamentales para asegurar calidad, seguridad y presición en procesos técnicos y clínicos.
 
+## Anexos
+
 ![Imagen principal de Goniómetro y torque angular](/assets/goniometro-y-torque-angular/image-1.jpeg)
+
+![Goniómetro angular con llave dinamométrica](/assets/goniometro-y-torque-angular/image-2.jpeg)
+
+![Esquema de aplicación de torque angular](/assets/goniometro-y-torque-angular/image-3.jpeg)
 
 ## Evaluación final
 

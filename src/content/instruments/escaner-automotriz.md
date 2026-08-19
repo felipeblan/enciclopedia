@@ -230,6 +230,12 @@ Solucionar el problema: Requiere reparar, limpiar o reemplazar el componente mec
 | Rendimiento | No mejora el consumo de gasolina ni la potencia. | Restaura el rendimiento correcto del motor. |
 | Uso Correcto | Se hace después de haber terminado la reparación. | Se realiza antes de borrar el código de la memoria. |
 
+## Anexos
+
+![Imagen principal de Escáner automotriz](/assets/escaner-automotriz/image-1.png)
+
+![Conector OBD-II y software de diagnóstico](/assets/escaner-automotriz/image-2.png)
+
 ## Evaluación final
 
 Completa esta evaluación para comprobar lo aprendido sobre **Escáner automotriz**. Puedes revisar los submódulos antes de responder.

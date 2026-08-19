@@ -533,6 +533,10 @@ Para conservar el Plastigage en buen estado:
 
 - Seguir el procedimiento adecuado y respetar las especificaciones del fabricante garantiza mediciones confiables y contribuye a prolongar la vida útil del motor.
 
+## Anexos
+
+![Imagen principal de Plastigage](/assets/plastigage/image-1.jpeg)
+
 ## Evaluación final
 
 Completa esta evaluación para comprobar lo aprendido sobre **Plastigage**. Puedes revisar los submódulos antes de responder.

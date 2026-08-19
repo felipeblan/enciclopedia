@@ -196,6 +196,10 @@ Nota: Equipos de categoría CAT III/CAT IV alcanzan precisiones de hasta ±0,02 
 
 - Algunos multímetros automotrices pueden conectarse por Bluetooth al celular para guardar los registros de medición.
 
+## Anexos
+
+![Imagen principal de Multímetro](/assets/multimetro/image-1.jpeg)
+
 ## Evaluación final
 
 Completa esta evaluación para comprobar lo aprendido sobre **Multímetro**. Puedes revisar los submódulos antes de responder.

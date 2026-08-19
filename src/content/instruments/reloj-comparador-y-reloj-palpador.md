@@ -6,7 +6,7 @@ accent: violet
 short: "Medición diferencial de pequeñas desviaciones respecto a una referencia."
 source: "reloj comparador o reloj palpador informe.docx"
 keywords: ["desviación", "runout", "palpador", "reloj comparador"]
-images: []
+images: ["/assets/illustrations/reloj-comparador-y-reloj-palpador.svg"]
 order: 13
 quiz: [{"question": "¿Qué instrumento se estudia en este módulo?", "options": ["Reloj comparador y reloj palpador", "Calibrador universal", "Osciloscopio"], "answer": 0, "explanation": "Este módulo está dedicado al reloj comparador y reloj palpador y reúne su historia, función, partes y aplicaciones."}, {"question": "¿A qué área pertenece principalmente este instrumento?", "options": ["Metrología mecánica", "Carrocería y pintura", "Gestión administrativa"], "answer": 0, "explanation": "El instrumento está clasificado dentro de metrología mecánica."}, {"question": "¿Cuál de estas palabras clave aparece asociada al instrumento?", "options": ["desviación", "Combustible premium", "Diseño industrial"], "answer": 0, "explanation": "Una palabra clave de este módulo es “desviación”. Revisa el contenido para profundizar en ella."}]
 ---
@@ -108,6 +108,10 @@ Rubí Sintético: Amagnético y químicamente inerte; esencial para evitar la ad
 - Medición del Escurrimiento / Alabeo del Volante de Inercia (Flywheel): Prevención de trepidaciones en el sistema de embrague durante el acoplamiento.
 
 - Calibración del Punto Muerto Superior (PMS) en Motores Diésel y Mecanismos de Calado: Sincronización precisa de la bomba de inyección o distribución.
+
+## Anexos
+
+![Ilustración principal de Reloj comparador y reloj palpador](/assets/illustrations/reloj-comparador-y-reloj-palpador.svg)
 
 ## Evaluación final
 

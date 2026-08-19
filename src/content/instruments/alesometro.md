@@ -6,7 +6,7 @@ accent: teal
 short: "Medición comparativa de diámetros interiores, desgaste, conicidad y ovalización."
 source: "investigacion 1.pdf"
 keywords: ["alesómetro", "diámetro interior", "cilindro", "desgaste"]
-images: []
+images: ["/assets/alesometro/image-1.jpeg"]
 order: 15
 quiz: [{"question": "¿Qué instrumento se estudia en este módulo?", "options": ["Alesómetro", "Calibrador universal", "Osciloscopio"], "answer": 0, "explanation": "Este módulo está dedicado al alesómetro y reúne su historia, función, partes y aplicaciones."}, {"question": "¿A qué área pertenece principalmente este instrumento?", "options": ["Metrología mecánica", "Carrocería y pintura", "Gestión administrativa"], "answer": 0, "explanation": "El instrumento está clasificado dentro de metrología mecánica."}, {"question": "¿Cuál de estas palabras clave aparece asociada al instrumento?", "options": ["alesómetro", "Combustible premium", "Diseño industrial"], "answer": 0, "explanation": "Una palabra clave de este módulo es “alesómetro”. Revisa el contenido para profundizar en ella."}]
 ---
@@ -201,6 +201,10 @@ Estos valores muestran que el desgaste no es uniforme. La diferencia entre la pa
 ## Conclusiones
 
 El alesómetro es un instrumento de medición especializado que permite comprobar dimensiones interiores con un alto nivel de precisión. Su utilización es especialmente importante en mecánica automotriz, ya que permite inspeccionar cilindros, alojamientos y diferentes componentes internos de los motores. Una de sus principales ventajas es que no solamente permite determinar una dimensión, sino que también puede ayudar a identificar irregularidades como la conicidad y la ovalización. Para obtener resultados confiables es necesario utilizar correctamente el instrumento, establecer una referencia adecuada, mantenerlo limpio y realizar las mediciones en diferentes posiciones. El conocimiento y manejo adecuado del alesómetro permite al técnico automotriz tomar decisiones sobre reparación, rectificación o sustitución de componentes.
+
+## Anexos
+
+![Imagen principal de Alesómetro](/assets/alesometro/image-1.jpeg)
 
 ## Evaluación final
 

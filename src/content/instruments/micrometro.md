@@ -6,7 +6,7 @@ accent: orange
 short: "Medición de precisión para espesores, diámetros y dimensiones pequeñas."
 source: "investigacion 2.pdf"
 keywords: ["micrómetro", "precisión", "espesor", "diámetro"]
-images: []
+images: ["/assets/micrometro/image-1.jpeg"]
 order: 16
 quiz: [{"question": "¿Qué instrumento se estudia en este módulo?", "options": ["Micrómetro", "Calibrador universal", "Osciloscopio"], "answer": 0, "explanation": "Este módulo está dedicado al micrómetro y reúne su historia, función, partes y aplicaciones."}, {"question": "¿A qué área pertenece principalmente este instrumento?", "options": ["Metrología mecánica", "Carrocería y pintura", "Gestión administrativa"], "answer": 0, "explanation": "El instrumento está clasificado dentro de metrología mecánica."}, {"question": "¿Cuál de estas palabras clave aparece asociada al instrumento?", "options": ["micrómetro", "Combustible premium", "Diseño industrial"], "answer": 0, "explanation": "Una palabra clave de este módulo es “micrómetro”. Revisa el contenido para profundizar en ella."}]
 ---
@@ -187,6 +187,10 @@ El resultado se compara posteriormente con la medida nominal y los límites de d
 ## Conclusiones 
 
 El micrómetro es uno de los instrumentos de medición más importantes en el área de mecánica automotriz debido a su capacidad para medir dimensiones pequeñas con gran precisión. Su utilización permite verificar las dimensiones de diferentes componentes del vehículo y determinar si estos se encuentran dentro de los límites establecidos por el fabricante. Para obtener resultados confiables es necesario conocer correctamente sus partes, funcionamiento y método de lectura. Además, el instrumento debe mantenerse limpio, protegido y correctamente calibrado. El uso adecuado del micrómetro contribuye a mejorar la calidad de los trabajos de mantenimiento, reparación y diagnóstico de componentes automotrices.
+
+## Anexos
+
+![Imagen principal de Micrómetro](/assets/micrometro/image-1.jpeg)
 
 ## Evaluación final
 

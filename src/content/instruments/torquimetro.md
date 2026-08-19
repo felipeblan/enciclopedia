@@ -6,7 +6,7 @@ accent: violet
 short: "Aplicación controlada del torque durante el montaje y mantenimiento."
 source: "EL TORQUIMETRO.docx"
 keywords: ["torque", "apriete", "llave dinamométrica", "calibración"]
-images: []
+images: ["/assets/illustrations/torquimetro.svg"]
 order: 5
 quiz: [{"question": "¿Qué instrumento se estudia en este módulo?", "options": ["Torquímetro", "Calibrador universal", "Osciloscopio"], "answer": 0, "explanation": "Este módulo está dedicado al torquímetro y reúne su historia, función, partes y aplicaciones."}, {"question": "¿A qué área pertenece principalmente este instrumento?", "options": ["Metrología mecánica", "Carrocería y pintura", "Gestión administrativa"], "answer": 0, "explanation": "El instrumento está clasificado dentro de metrología mecánica."}, {"question": "¿Cuál de estas palabras clave aparece asociada al instrumento?", "options": ["torque", "Combustible premium", "Diseño industrial"], "answer": 0, "explanation": "Una palabra clave de este módulo es “torque”. Revisa el contenido para profundizar en ella."}]
 ---
@@ -179,6 +179,10 @@ Torque = Fuerza aplicada × Distancia desde el punto de giro
 - Un apriete incorrecto en la cabeza de motor puede romper la junta y dañar el motor por completo.
 
 - Los torquímetros usados en fabricación de vehículos se calibran con patrones trazables a normas internacionales como la ISO 6789.
+
+## Anexos
+
+![Ilustración principal de Torquímetro](/assets/illustrations/torquimetro.svg)
 
 ## Evaluación final
 
